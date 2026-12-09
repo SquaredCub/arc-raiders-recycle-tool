@@ -17,9 +17,16 @@ const OUTPUT_DIR = join(import.meta.dir, "../src/generated");
 // Configuration
 // ============================================================================
 
-// Each API response wraps its entries: items as an array, the rest keyed by id
+// Each API response wraps its entries: items as an array, the rest keyed by id.
+// Items flagged `_placeholder` are skipped: arctracker lists unreleased items
+// ahead of a patch as "Unknown item <id>" with a relative placeholder image
+// (which fetch-images.js can't download) and swaps in the real item on patch
+// day
 const sources = [
-  { name: "items", entries: (data) => data.items },
+  {
+    name: "items",
+    entries: (data) => data.items.filter((item) => !item._placeholder),
+  },
   { name: "quests", entries: (data) => Object.values(data.quests) },
   { name: "hideout", entries: (data) => Object.values(data.hideoutModules) },
   { name: "projects", entries: (data) => Object.values(data.projects) },
