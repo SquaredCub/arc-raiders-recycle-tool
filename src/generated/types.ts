@@ -210,7 +210,6 @@ export interface ProjectRequirementCategory {
   valueRequired: number;
 }
 export interface ProjectPhase {
-  cosmeticRewards?: Record<string, unknown>[];
   description: LocalizedText;
   name: LocalizedText;
   phase: number;
